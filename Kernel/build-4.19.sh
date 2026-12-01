@@ -95,10 +95,10 @@ zipping() {
     cp out/arch/arm64/boot/Image.gz AnyKernel
 
     cd AnyKernel
-    zip -r9 Kernel-nemo-${TANGGAL}.zip . \
+    zip -r9 Kernel-RM6785-${TANGGAL}.zip . \
         --exclude=".git/*" --exclude="*.zip"
 
-    echo "Zip created: Kernel-nemo-${TANGGAL}.zip"
+    echo "Zip created: Kernel-RM6785-${TANGGAL}.zip"
 
 }
 
