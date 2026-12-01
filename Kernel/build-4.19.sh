@@ -31,20 +31,36 @@ compile() {
     clang --version
     ld.lld --version
 
-    echo "Generating RM6785 base ligma config..."
-    make O=out ARCH=arm64 nemo_defconfig
-
-    # echo "Merging droidspaces_config..."
-    # ./scripts/kconfig/merge_config.sh \
-    #  -O out \
-    #   out/.config \
-    #  arch/arm64/configs/droidspaces_config
-
-    echo "Resolving configuration dependencies..."
+    echo "Generating final ligma config"
+    make O=out ARCH=arm64 k85v1_64_k419_defconfig
+    
+    ./scripts/kconfig/merge_config.sh -O out \
+    out/.config \
+    arch/arm64/configs/vendor/RM6785.config
+    make O=out ARCH=arm64 olddefconfig
+    
+    ./scripts/kconfig/merge_config.sh -O out \
+    out/.config \
+    arch/arm64/configs/droidspaces.config
+    make O=out ARCH=arm64 olddefconfig
+    
+    ./scripts/kconfig/merge_config.sh -O out \
+    out/.config \
+    arch/arm64/configs/ksu.config
+    make O=out ARCH=arm64 olddefconfig
+    
+    ./scripts/kconfig/merge_config.sh -O out \
+    out/.config \
+    arch/arm64/configs/nomount.config
+    make O=out ARCH=arm64 olddefconfig
+    
+    ./scripts/kconfig/merge_config.sh -O out \
+    out/.config \
+    arch/arm64/configs/usb_arsenal.config
     make O=out ARCH=arm64 olddefconfig
 
     echo "Checking final configuration..."
-    cat out/.config | grep -E "DRM|VGEM|KSU|CONFIGFS|NOMOUNT|NETFILTER_XT_TARGET_HL|CHECKPOINT_RESTORE|KALLSYMS|DEBUG_KERNEL|POSIX_MQUEUE|USER_NS|CGROUP|PARANOID|MEMCG|LOCALVERSION"
+    cat out/.config | grep -E "DRM|VGEM|KSU|CONFIGFS|NOMOUNT|NETFILTER_XT_TARGET_HL|CHECKPOINT_RESTORE|KALLSYMS|DEBUG_KERNEL|POSIX_MQUEUE|USER_NS|IPC_NS|CGROUP|PARANOID|MEMCG|LOCALVERSION"
 
     echo "Ahh kernel release:"
     make O=out ARCH=arm64 kernelrelease
