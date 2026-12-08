@@ -9,8 +9,6 @@ GH_CS="rgnfhesehjwed-rotdhs-phhne-x54xsyfs8wxq76hxp4"
 gh cs ports forward 5901:5901 -c "$GH_CS" &
 
 # Give it a moment
-
-# am start --user 0 -n com.termux.x11/com.termux.x11.MainActivity >/dev/null 2>&1
 sleep 5
 
 # Start viewer (TX11 must be running)
@@ -19,4 +17,3 @@ vncviewer localhost:5901 \
   -CompressLevel=1 \
   -QualityLevel=5 \
   -AutoSelect=0
-

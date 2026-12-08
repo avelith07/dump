@@ -71,14 +71,13 @@ compile() {
 zipping() {
     echo "Creating flashable zip..."
 
-    rm -rf AnyKernel
-    git clone --depth=1 https://github.com/kardebayan/AnyKernel3.git AnyKernel
+    rm -rf AnyKernel3
+    git clone https://github.com/avelith07/AnyKernel3.git
 
-    cp out/arch/arm64/boot/Image.gz AnyKernel
+    cp out/arch/arm64/boot/Image.gz AnyKernel3
 
-    cd AnyKernel
-    zip -r9 Kernel-RM6785-${TANGGAL}.zip . \
-        --exclude=".git/*" --exclude="*.zip"
+    cd AnyKernel3
+    zip -r9 Kernel-RM6785-${TANGGAL}.zip * -x '.git' 'README.md' '*placeholder' '*.zip'
 
     echo "Zip created: Kernel-RM6785-${TANGGAL}.zip"
 
